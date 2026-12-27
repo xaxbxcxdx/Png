@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Galeri Foto Png HD</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --bg-deep:     #07080f;
+      --bg-mid:      #0c0e1a;
+      --bg-card:     rgba(255, 255, 255, 0.035);
+      --bg-card-hov: rgba(255, 255, 255, 0.06);
+      --border:      rgba(168, 85, 247, 0.3);
+      --border-glow: rgba(0, 212, 255, 0.35);
+      --text:        rgba(0, 212, 255, 0.50);
+      --text-bright: #d9f3ff;
+      --muted:       #7a82a8;
+      --dim:         #4a5070;
+      --cyan:        #00d4ff;
+      --purple:      #a855f7;
+      --green:       #22d97a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      padding: 20px 14px;
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background-color: #07080f !important;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 212, 255, 0.09), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 100%, rgba(168, 85, 247, 0.10), transparent),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(0, 212, 255, 0.05), transparent),
+        linear-gradient(160deg, #07080f 0%, #0a0c17 50%, #0c0e1c 100%) !important;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent 75%);
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      top: -60px;
+      left: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, rgba(168, 85, 247, 0.15) 42%, transparent 72%);
+      pointer-events: none;
+      animation: orbDrift 8s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes orbDrift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.15); }
+    }
+
+    .cu-shell {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 15px;
+      max-width: 500px;
+      margin: 0 auto;
+      width: 100%;
+      animation: shellEnter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes shellEnter {
+      from { opacity: 0; transform: translateY(15px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cu-header,
+    .cu-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      transition: box-shadow 300ms ease, border-color 300ms ease;
+    }
+
+    .cu-header {
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00d4ff 0%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cu-subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Baris tombol kategori */
+    .cu-socials {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cu-account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: auto;
+      min-height: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition:
+        background 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease,
+        transform 150ms ease;
+    }
+
+    .cu-account-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dim);
+      transition: background 200ms ease, box-shadow 200ms ease;
+    }
+
+    .cu-account-pill:hover {
+      border-color: var(--border-glow);
+      color: var(--text-bright);
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    .cu-account-pill:active {
+      transform: scale(0.95);
+    }
+
+    .cu-account-pill.aktif {
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.50);
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.16);
+    }
+
+    .cu-account-pill.aktif::before {
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .cu-card {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    /* Grid foto: 2 kolom ke samping, 5 baris ke bawah (10 foto per halaman) */
+    .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .foto-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .foto-card:hover {
+      border-color: var(--border-glow);
+      background: rgba(0, 212, 255, 0.05);
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.12);
+    }
+
+    .foto-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      background: rgba(0, 10, 0, 0.1);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .foto-info {
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .foto-judul {
+      color: var(--text-bright);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .kosong {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 36px 12px;
+    }
+
+    .cu-divider {
+      height: 1px;
+      margin: 4px 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.08) 30%,
+        rgba(255, 255, 255, 0.08) 70%,
+        transparent
+      );
+    }
+
+    /* Kotak navigasi halaman */
+    .output-box {
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 212, 255, 0.50);
+      padding: 14px 12px 12px;
+      border-radius: 13px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .output-box::before {
+      content: "HALAMAN";
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: var(--bg-mid);
+      padding: 0 6px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      color: var(--purple);
+      border-radius: 4px;
+    }
+
+    .info-halaman {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Gaya tombol neon */
+    .patch-btn,
+    .btn-nav {
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease,
+        opacity 200ms ease;
+    }
+
+    .patch-btn::after,
+    .btn-nav::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.15) 50%, transparent 60%);
+      transform: translateX(-100%);
+      transition: transform 500ms ease;
+      pointer-events: none;
+    }
+
+    .patch-btn:hover:not(:disabled)::after,
+    .btn-nav:hover:not(:disabled)::after {
+      transform: translateX(100%);
+    }
+
+    .patch-btn:active:not(:disabled),
+    .btn-nav:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .patch-btn:disabled,
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .patch-btn {
+      color: #ff6fff;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(0, 212, 255, 0.45);
+      backdrop-filter: blur(12px);
+      min-height: 36px;
+      padding: 8px 6px;
+      font-size: 10px;
+      box-shadow:
+        0 4px 16px rgba(0, 212, 255, 0.18),
+        0 0 22px rgba(168, 85, 247, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .patch-btn.besar,
+    .btn-nav.besar {
+      min-height: 46px;
+      padding: 12px;
+      font-size: 12px;
+      border-radius: 13px;
+    }
+
+    .patch-btn.success {
+      background: linear-gradient(135deg, rgba(34, 217, 122, 0.25), rgba(34, 217, 122, 0.15));
+      border-color: var(--green);
+      color: #c0ffd8;
+      box-shadow:
+        0 4px 20px rgba(34, 217, 122, 0.3),
+        0 0 30px rgba(34, 217, 122, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-nav {
+      min-height: 36px;
+      padding: 8px 10px;
+      font-size: 10px;
+      color: var(--text-bright);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--border-glow);
+      color: var(--cyan);
+      background: rgba(0, 212, 255, 0.07);
+      box-shadow: 0 0 14px rgba(0, 212, 255, 0.14);
+    }
+
+    /* Pratinjau layar penuh (Modal) */
+    .modal[hidden] { display: none; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 8, 15, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-konten {
+      max-width: 500px;
+      width: 100%;
+      background: var(--bg-mid);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow:
+        0 12px 48px rgba(0, 0, 0, 0.7),
+        0 0 28px rgba(0, 212, 255, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      animation: shellEnter 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .modal-konten img {
+      width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.45) 0%, rgba(212, 175, 55, 0.40) 35%, rgba(168, 85, 247, 0.55) 100%);
+      display: block;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .modal-aksi {
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .modal-judul {
+      color: var(--text-bright);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .modal-tombol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="cu-shell">
+    <!-- Ganti teks di bawah dengan nama galeri kamu -->
+    <header class="cu-header">
+      <h1>Galeri Foto Png</h1>
+      <p class="cu-subtitle">Koleksi Gambar Png &amp; Download</p>
+    </header>
+
+    <!-- Tombol kategori otomatis dari daftarKategori di script -->
+    <nav id="kategori" class="cu-socials" aria-label="Kategori foto"></nav>
+
+    <section class="cu-card">
+      <!-- Tata letak foto: 2 kolom x 5 baris (10 foto per halaman) -->
+      <div id="galeri" class="galeri-grid"></div>
+
+      <div class="cu-divider"></div>
+
+      <nav class="output-box" aria-label="Navigasi halaman">
+        <button id="btnPrev" class="btn-nav" type="button">&lsaquo; Prev</button>
+        <span id="infoHalaman" class="info-halaman">0 / 0</span>
+        <button id="btnNext" class="btn-nav" type="button">Next &rsaquo;</button>
+      </nav>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-konten">
+      <img id="modalImg" src="" alt="" referrerpolicy="no-referrer">
+      <div class="modal-aksi">
+        <span id="modalJudul" class="modal-judul"></span>
+        <div class="modal-tombol">
+          <button id="modalUnduh" class="patch-btn besar" type="button">Download</button>
+          <button id="modalTutup" class="btn-nav besar" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tambah kategori baru cukup tambahkan 1 baris di sini lalu buat file .txt-nya
+    const daftarKategori = [
+      { id: "png1", label: "Autumn", file: "autumn.txt" },
+      { id: "png2", label: "Angel Featheres", file: "angelfeatheres.txt" },
+      { id: "png3", label: "Angel Wings", file: "angelwings.txt" },
+      { id: "png4", label: "Ballons", file: "ballons.txt" },
+      { id: "png5", label: "Bee", file: "bee.txt" },
+      { id: "png6", label: "Birds", file: "birds.txt" },
+      { id: "png7", label: "Branches", file: "branches.txt" },
+      { id: "png8", label: "Broken Glass", file: "brokenglass.txt" },
+      { id: "png9", label: "Bubbles", file: "bubbles.txt" },
+      { id: "png10", label: "Colorfull", file: "colorfull.txt" },
+      { id: "png11", label: "Dandelion", file: "dandelion.txt" },
+      { id: "png12", label: "Falling Leaves", file: "fallingleaves.txt" },
+      { id: "png13", label: "Fire", file: "fire.txt" },
+      { id: "png14", label: "Fog", file: "fog.txt" },
+      { id: "png15", label: "Leaves", file: "leaves.txt" },
+      { id: "png16", label: "Pink Fabric", file: "pinkfabric.txt" },
+      { id: "png17", label: "Rays Sunshine", file: "rayssunshine.txt" },
+      { id: "png18", label: "Roses", file: "roses.txt" },
+      { id: "png19", label: "Scrambled Letters", file: "scrambledletters.txt" },
+      { id: "png20", label: "Shadows", file: "shadows.txt" },
+      { id: "png21", label: "Sinar", file: "sinar.txt" },
+      { id: "png22", label: "Tree Branch", file: "treebranch.txt" }
+    ];
+
+    let daftarFoto = [];
+    const perHalaman = 10; // 2 kolom x 5 baris
+    const params = new URLSearchParams(window.location.search);
+    const katAwal = params.get("kat");
+    let kategoriAktif = daftarKategori.some((k) => k.id === katAwal)
+      ? katAwal
+      : daftarKategori[0].id;
+    let halamanSekarang = Math.max(1, parseInt(params.get("hal"), 10) || 1);
+    let fotoAktif = null;
+    let nomorPermintaan = 0;
+
+    const kategoriEl = document.getElementById("kategori");
+    const galeriEl = document.getElementById("galeri");
+    const infoHalamanEl = document.getElementById("infoHalaman");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalJudul = document.getElementById("modalJudul");
+    const modalUnduh = document.getElementById("modalUnduh");
+    const modalTutup = document.getElementById("modalTutup");
+
+    function renderTombolKategori() {
+      kategoriEl.innerHTML = "";
+      daftarKategori.forEach((kat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = kat.label;
+        const aktif = kat.id === kategoriAktif;
+        btn.className = aktif ? "cu-account-pill aktif" : "cu-account-pill";
+        btn.setAttribute("aria-pressed", String(aktif));
+        btn.addEventListener("click", () => {
+          if (kat.id !== kategoriAktif) {
+            muatDaftarFoto(kat.id, 1);
+          }
+        });
+        kategoriEl.appendChild(btn);
+      });
+    }
+
+    async function muatDaftarFoto(idKategori = kategoriAktif, halTujuan = 1) {
+      const kategori =
+        daftarKategori.find((k) => k.id === idKategori) || daftarKategori[0];
+      kategoriAktif = kategori.id;
+      halamanSekarang = Math.max(1, halTujuan);
+      renderTombolKategori();
+
+      const permintaanIni = ++nomorPermintaan;
+      galeriEl.innerHTML = '<p class="kosong">Memuat foto...</p>';
+      infoHalamanEl.textContent = "...";
+      btnPrev.disabled = true;
+      btnNext.disabled = true;
+
+      try {
+        const res = await fetch(kategori.file, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const teks = await res.text();
+        if (permintaanIni !== nomorPermintaan) return;
+
+        daftarFoto = teks
+          .split(/\r?\n/)
+          .map((baris) => baris.trim())
+          .filter((baris) => baris && !baris.startsWith("#"))
+          .map((baris, i) => {
+            const pemisah = baris.indexOf("|");
+            if (pemisah !== -1) {
+              return {
+                judul: baris.slice(0, pemisah).trim() || `Foto ${i + 1}`,
+                src: baris.slice(pemisah + 1).trim()
+              };
+            }
+            return { judul: `Foto ${i + 1}`, src: baris };
+          })
+          .filter((foto) => foto.src);
+      } catch {
+        if (permintaanIni !== nomorPermintaan) return;
+        daftarFoto = [];
+      }
+
+      tampilkanHalaman(halamanSekarang);
+    }
+
+    function buatNamaFile(judul, url) {
+      const dasar = (judul || "foto")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "foto";
+
+      let ekstensi = ".jpg";
+      try {
+        const cocok = new URL(url).pathname.match(/\.(jpe?g|png|webp|gif|avif)$/i);
+        if (cocok) ekstensi = cocok[0].toLowerCase();
+      } catch {}
+
+      return dasar + ekstensi;
+    }
+
+    function resetTombolUnduh(tombol, teks = "Download") {
+      if (tombol._timer) {
+        clearTimeout(tombol._timer);
+        tombol._timer = null;
+      }
+      tombol.classList.remove("success");
+      tombol.disabled = false;
+      tombol.textContent = teks;
+    }
+
+    async function unduhGambar(url, judul, tombol) {
+      if (tombol._timer) {
+        clearTimeout(tombol._timer);
+        tombol._timer = null;
+      }
+      tombol.classList.remove("success");
+      tombol.disabled = true;
+      tombol.textContent = "Mengunduh...";
+
+      try {
+        const respons = await fetch(url, {
+          mode: "cors",
+          referrerPolicy: "no-referrer"
+        });
+        if (!respons.ok) throw new Error("HTTP " + respons.status);
+
+        const blob = await respons.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const tautan = document.createElement("a");
+        tautan.href = blobUrl;
+        tautan.download = buatNamaFile(judul, url);
+        document.body.appendChild(tautan);
+        tautan.click();
+        tautan.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+
+        tombol.disabled = false;
+        tombol.classList.add("success");
+        tombol.textContent = "✓ Tersimpan";
+        tombol._timer = setTimeout(() => {
+          resetTombolUnduh(tombol, "Download");
+        }, 2000);
+      } catch {
+        resetTombolUnduh(tombol, "Download");
+        window.open(url, "_blank", "noopener,noreferrer");
+        alert(
+          "Download otomatis diblokir browser/server. Gambar dibuka di tab baru—tekan lama (HP) atau klik kanan (PC) lalu pilih Simpan gambar."
+        );
+      }
+    }
+
+    function bukaModal(foto) {
+      fotoAktif = foto;
+      resetTombolUnduh(modalUnduh, "Download");
+      modalImg.src = foto.unduh || foto.src;
+      modalImg.alt = foto.judul || "Foto";
+      modalJudul.textContent = foto.judul || "Foto";
+      modal.hidden = false;
+    }
+
+    function tutupModal() {
+      modal.hidden = true;
+      modalImg.src = "";
+      fotoAktif = null;
+      resetTombolUnduh(modalUnduh, "Download");
+    }
+
+    function tampilkanHalaman(hal, scrollKeAtas = false) {
+      const totalHalaman = Math.max(1, Math.ceil(daftarFoto.length / perHalaman));
+      halamanSekarang = Math.min(Math.max(1, hal), totalHalaman);
+
+      try {
+        history.replaceState(
+          null,
+          "",
+          `?kat=${encodeURIComponent(kategoriAktif)}&hal=${halamanSekarang}`
+        );
+      } catch {}
+
+      galeriEl.innerHTML = "";
+
+      if (daftarFoto.length === 0) {
+        const kosong = document.createElement("p");
+        kosong.className = "kosong";
+        kosong.textContent = "Belum ada foto di kategori ini.";
+        galeriEl.appendChild(kosong);
+        infoHalamanEl.textContent = "0 / 0";
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        return;
+      }
+
+      const mulai = (halamanSekarang - 1) * perHalaman;
+      const potongan = daftarFoto.slice(mulai, mulai + perHalaman);
+
+      potongan.forEach((foto) => {
+        const kartu = document.createElement("article");
+        kartu.className = "foto-card";
+
+        const img = document.createElement("img");
+        img.src = foto.src;
+        img.alt = foto.judul || "Foto";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("click", () => bukaModal(foto));
+
+        const info = document.createElement("div");
+        info.className = "foto-info";
+
+        const judulEl = document.createElement("p");
+        judulEl.className = "foto-judul";
+        judulEl.textContent = foto.judul || "Tanpa Judul";
+
+        const btnUnduh = document.createElement("button");
+        btnUnduh.type = "button";
+        btnUnduh.className = "patch-btn";
+        btnUnduh.textContent = "Download";
+        btnUnduh.addEventListener("click", () => {
+          unduhGambar(foto.unduh || foto.src, foto.judul, btnUnduh);
+        });
+
+        info.append(judulEl, btnUnduh);
+        kartu.append(img, info);
+        galeriEl.appendChild(kartu);
+      });
+
+      infoHalamanEl.textContent = `${halamanSekarang} / ${totalHalaman}`;
+      btnPrev.disabled = halamanSekarang <= 1;
+      btnNext.disabled = halamanSekarang >= totalHalaman;
+
+      if (scrollKeAtas) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    btnPrev.addEventListener("click", () => tampilkanHalaman(halamanSekarang - 1, true));
+    btnNext.addEventListener("click", () => tampilkanHalaman(halamanSekarang + 1, true));
+    modalUnduh.addEventListener("click", () => {
+      if (fotoAktif) {
+        unduhGambar(fotoAktif.unduh || fotoAktif.src, fotoAktif.judul, modalUnduh);
+      }
+    });
+    modalTutup.addEventListener("click", tutupModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) tutupModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) tutupModal();
+    });
+
+    muatDaftarFoto(kategoriAktif, halamanSekarang);
+  </script>
+</body>
+</html>
